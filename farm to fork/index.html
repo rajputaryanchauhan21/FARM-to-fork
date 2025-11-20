@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Farm to Fork - Fresh from the Source</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="logo">
+                <span class="logo-icon">🌱</span>
+                <span class="logo-text">FARM TO FORK</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#home" class="nav-link active" data-page="home">Home</a>
+                <a href="#marketplace" class="nav-link" data-page="marketplace">Marketplace</a>
+                <a href="#dashboard" class="nav-link" data-page="dashboard">Dashboard</a>
+                <a href="#tracking" class="nav-link" data-page="tracking">Track Orders</a>
+                <a href="#account" class="nav-link" data-page="account">Account</a>
+            </div>
+            <button class="logout-btn" onclick="logout()">Logout</button>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Authentication Modal -->
+    <div id="authModal" class="modal">
+        <div class="modal-content auth-modal">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h2>Welcome Back</h2>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <button type="submit" class="btn-primary">Login</button>
+                    <p class="auth-toggle">Don't have an account? <a href="#" onclick="switchTab('register')">Register</a></p>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h2>Join Farm Dash</h2>
+                    <input type="text" placeholder="Full Name" required>
+                    <input type="email" placeholder="Email" required>
+                    <input type="password" placeholder="Password" required>
+                    <select required>
+                        <option value="">Select Role</option>
+                        <option value="farmer">Farmer</option>
+                        <option value="restaurant">Restaurant</option>
+                        <option value="driver">Delivery Driver</option>
+                    </select>
+                    <button type="submit" class="btn-primary">Register</button>
+                    <p class="auth-toggle">Already have an account? <a href="#" onclick="switchTab('login')">Login</a></p>
+                </form>
+            </div>
+            <button class="close-modal" onclick="closeAuthModal()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <section id="home-page" class="page active">
+        <div class="hero">
+            <div class="hero-content">
+                <h1>Fresh from the Source</h1>
+                <p class="tagline">Connect farms directly with restaurants for sustainable, fresh produce delivery</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary" onclick="openAuthModal()">Get Started</button>
+                    <button class="btn-secondary">Learn More</button>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="animated-farm">
+                    <div class="farm-illustration">🌽 🥕 🥬 🥒 🍅</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2>Why Farm Dash?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🚚</div>
+                    <h3>Fast Delivery</h3>
+                    <p>Same-day delivery from farms to your restaurant</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🌱</div>
+                    <h3>Fresh Produce</h3>
+                    <p>Directly from local farms, picked at peak freshness</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💚</div>
+                    <h3>Sustainable</h3>
+                    <p>Supporting local farmers and reducing food waste</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h3>Transparent Pricing</h3>
+                    <p>Direct pricing with no hidden fees</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works -->
+        <section class="how-it-works">
+            <h2>How It Works</h2>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up as a Farmer, Restaurant, or Driver</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Browse & Order</h3>
+                    <p>Restaurants browse fresh produce listings</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Real-time Tracking</h3>
+                    <p>Track orders from farm to restaurant</p>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Rate & Review</h3>
+                    <p>Build trust through community feedback</p>
+                </div>
+            </div>
+        </section>
+    </section>
+
+    <!-- Marketplace Page -->
+    <section id="marketplace-page" class="page">
+        <div class="marketplace-container">
+            <div class="sidebar">
+                <h3>Filters</h3>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" value="vegetables"> Vegetables
+                    </label>
+                    <label>
+                        <input type="checkbox" value="fruits"> Fruits
+                    </label>
+                    <label>
+                        <input type="checkbox" value="herbs"> Herbs
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>
+                        <input type="checkbox" value="organic"> Organic Only
+                    </label>
+                    <label>
+                        <input type="checkbox" value="local"> Local Farms
+                    </label>
+                </div>
+                <div class="filter-group">
+                    <label>Max Price: $<input type="number" id="maxPrice" value="100" min="0"></label>
+                </div>
+            </div>
+
+            <div class="marketplace-main">
+                <div class="marketplace-header">
+                    <h2>Fresh Produce Marketplace</h2>
+                    <div class="search-bar">
+                        <input type="text" id="searchInput" placeholder="Search produce...">
+                        <button onclick="searchProduce()">🔍</button>
+                    </div>
+                </div>
+
+                <div class="produce-grid" id="produceGrid">
+                    <!-- Produce items will be populated here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Dashboard Page -->
+    <section id="dashboard-page" class="page">
+        <div class="dashboard">
+            <div class="dashboard-header">
+                <h2>My Dashboard</h2>
+                <div class="user-info" id="userInfo">Welcome, Guest</div>
+            </div>
+
+            <!-- Farmer Dashboard -->
+            <div id="farmerDash" class="dashboard-section hidden">
+                <h3>Farmer Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Total Sales</h4>
+                        <p class="stat-value">$4,250</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Listings</h4>
+                        <p class="stat-value">12</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Rating</h4>
+                        <p class="stat-value">4.8★</p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h4>Add New Produce</h4>
+                    <form id="addProduceForm" class="add-produce-form">
+                        <input type="text" placeholder="Produce Name" required>
+                        <input type="number" placeholder="Quantity (kg)" required>
+                        <input type="number" placeholder="Price ($)" required>
+                        <select required>
+                            <option value="">Category</option>
+                            <option value="vegetables">Vegetables</option>
+                            <option value="fruits">Fruits</option>
+                            <option value="herbs">Herbs</option>
+                        </select>
+                        <input type="text" placeholder="Certifications (Organic, etc.)">
+                        <button type="submit" class="btn-primary">Add Produce</button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Restaurant Dashboard -->
+            <div id="restaurantDash" class="dashboard-section hidden">
+                <h3>Restaurant Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Total Spent</h4>
+                        <p class="stat-value">$12,450</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Active Orders</h4>
+                        <p class="stat-value">5</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Avg Freshness</h4>
+                        <p class="stat-value">4.9★</p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h4>Order History</h4>
+                    <div class="order-list" id="orderList">
+                        <!-- Orders will be populated here -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Driver Dashboard -->
+            <div id="driverDash" class="dashboard-section hidden">
+                <h3>Driver Dashboard</h3>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h4>Total Earnings</h4>
+                        <p class="stat-value">$3,820</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Deliveries</h4>
+                        <p class="stat-value">145</p>
+                    </div>
+                    <div class="stat-card">
+                        <h4>Rating</h4>
+                        <p class="stat-value">4.7★</p>
+                    </div>
+                </div>
+
+                <div class="action-section">
+                    <h4>Available Deliveries</h4>
+                    <div class="delivery-list" id="deliveryList">
+                        <!-- Deliveries will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Tracking Page -->
+    <section id="tracking-page" class="page">
+        <div class="tracking-container">
+            <h2>Track Your Orders</h2>
+            
+            <div class="tracking-list" id="trackingList">
+                <!-- Active orders will appear here -->
+            </div>
+
+            <div id="trackingDetail" class="tracking-detail hidden">
+                <div class="tracking-header">
+                    <h3>Order #<span id="orderId"></span></h3>
+                    <button onclick="closeTracking()" class="close-btn">Back</button>
+                </div>
+
+                <div class="tracking-timeline">
+                    <div class="timeline-item completed">
+                        <div class="timeline-dot"></div>
+                        <h4>Order Placed</h4>
+                        <p id="placedTime"></p>
+                    </div>
+                    <div class="timeline-item" id="pickedupItem">
+                        <div class="timeline-dot"></div>
+                        <h4>Picked Up from Farm</h4>
+                        <p id="pickedupTime"></p>
+                    </div>
+                    <div class="timeline-item" id="inTransitItem">
+                        <div class="timeline-dot"></div>
+                        <h4>In Transit</h4>
+                        <p id="inTransitTime"></p>
+                    </div>
+                    <div class="timeline-item" id="deliveredItem">
+                        <div class="timeline-dot"></div>
+                        <h4>Delivered</h4>
+                        <p id="deliveredTime"></p>
+                    </div>
+                </div>
+
+                <div class="driver-info">
+                    <h4>Driver Information</h4>
+                    <p><strong>Name:</strong> <span id="driverName"></span></p>
+                    <p><strong>Vehicle:</strong> <span id="vehicleInfo"></span></p>
+                    <p><strong>Contact:</strong> <span id="driverPhone"></span></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Account Page -->
+    <section id="account-page" class="page">
+        <div class="account-container">
+            <h2>My Account</h2>
+            <div class="account-sections">
+                <div class="account-section">
+                    <h3>Profile Information</h3>
+                    <form id="profileForm" class="profile-form">
+                        <input type="text" placeholder="Full Name" id="nameInput">
+                        <input type="email" placeholder="Email" id="emailInput">
+                        <input type="tel" placeholder="Phone Number" id="phoneInput">
+                        <input type="text" placeholder="Address" id="addressInput">
+                        <button type="submit" class="btn-primary">Update Profile</button>
+                    </form>
+                </div>
+
+                <div class="account-section">
+                    <h3>Ratings & Reviews</h3>
+                    <div id="ratingsContainer" class="ratings-container">
+                        <!-- Ratings will be displayed here -->
+                    </div>
+                </div>
+
+                <div class="account-section">
+                    <h3>Payment Methods</h3>
+                    <div class="payment-methods">
+                        <div class="payment-method">
+                            <input type="radio" name="payment" id="card" checked>
+                            <label for="card">Credit/Debit Card</label>
+                            <input type="text" placeholder="Card Number" maxlength="19">
+                        </div>
+                        <div class="payment-method">
+                            <input type="radio" name="payment" id="wallet">
+                            <label for="wallet">Digital Wallet</label>
+                        </div>
+                    </div>
+                    <button class="btn-primary">Save Payment Method</button>
+                </div>
+
+                <div class="account-section danger">
+                    <h3>Danger Zone</h3>
+                    <button class="btn-danger" onclick="deleteAccount()">Delete Account</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div id="cartModal" class="modal">
+        <div class="modal-content cart-modal">
+            <h2>Shopping Cart</h2>
+            <div class="cart-items" id="cartItems">
+                <!-- Cart items will be shown here -->
+            </div>
+            <div class="cart-total">
+                <h3>Total: $<span id="cartTotal">0</span></h3>
+            </div>
+            <div class="cart-actions">
+                <button class="btn-secondary" onclick="closeCart()">Continue Shopping</button>
+                <button class="btn-primary" onclick="checkout()">Proceed to Checkout</button>
+            </div>
+            <button class="close-modal" onclick="closeCart()">&times;</button>
+        </div>
+    </div>
+
+    <!-- Rating Modal -->
+    <div id="ratingModal" class="modal">
+        <div class="modal-content rating-modal">
+            <h2>Rate This Order</h2>
+            <div class="rating-input">
+                <p>How would you rate this order?</p>
+                <div class="star-rating" id="starRating">
+                    <span class="star" data-value="1">★</span>
+                    <span class="star" data-value="2">★</span>
+                    <span class="star" data-value="3">★</span>
+                    <span class="star" data-value="4">★</span>
+                    <span class="star" data-value="5">★</span>
+                </div>
+                <textarea id="reviewText" placeholder="Write your review..."></textarea>
+                <button class="btn-primary" onclick="submitRating()">Submit Rating</button>
+            </div>
+            <button class="close-modal" onclick="closeRating()">&times;</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
